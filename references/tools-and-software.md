@@ -317,6 +317,34 @@ Capability statements follow the same discipline: entries whose facts come from 
 
 **Alternatives.** Penpot's code-first inspection; direct build from annotated specs; design-engineer pair work.
 
+### 9.6 21st.dev Magic MCP (the 21st MCP)
+
+**Primary purpose.** MCP server from 21st.dev that connects AI coding agents (Cursor, Claude Code, Windsurf and any other MCP client) to the 21st.dev component ecosystem: search a catalogue of 10,000+ community React/Tailwind components, pull working code, generate new UI from a prompt, and publish components back [search-verified 2026-12-13]. Shipped originally as "Magic MCP"; it has been superseded by the unified 21st MCP, with the `magic-mcp` package kept working for existing configurations.
+
+**Best use cases.** Agent-driven frontend work that needs real component patterns quickly: dropping a hero, pricing section or animated card into a React/Tailwind project without rebuilding from scratch, and giving a coding agent a retrieval path into a curated gallery instead of hallucinated markup. Pairs with the component-layer guidance in [Component systems](../design-systems/component-systems.md).
+
+**Limitations.** Output is community-styled component code, not your design system: without token mapping the result drifts from brand rules (the same drift risk documented in section 9.5); generation quality varies and needs the engineering review any generated code needs; catalogue components carry per-component licence terms that must be checked before shipping. Capabilities change monthly — verify the current setup at 21st.dev/mcp before relying on a specific flow.
+
+**Cost and licensing.** Server code open source (ISC; verified via GitHub API 2026-12-13: 7,000★, last push 2026-12-09). Using the service requires a 21st.dev account/API key; the catalogue carries free and paid usage tiers [verify current limits and pricing at 21st.dev before committing a workflow to them].
+
+**Relevant workflows.** Prompt or screenshot → component candidate → token and branding alignment ([Design tokens](../design-systems/design-tokens.md)) → review for semantics, responsiveness and accessibility — the same discipline as section 9.5's generated-code review and [Frontend implementation](../ui-ux/frontend-implementation.md).
+
+**Alternatives.** Browsing 21st.dev manually (copy-paste without MCP); inspoMCP (section 9.7) for breadth-first multi-gallery retrieval; v0-class site generators; building from the token pipeline (section 9.4).
+
+### 9.7 inspoMCP (frontend-inspo-mcp)
+
+**Primary purpose.** Local, open-source MCP server (npm `frontend-inspo-mcp`, run with `npx`, no account required) that gives coding agents search-and-pull access to real frontend code across 89 open sources per its README: component registries (shadcn/ui, Magic UI, Aceternity), HTML/CSS galleries, design-token APIs and 3D/WebGL libraries (three.js, drei, pmndrs) — returning working code rather than links [accessed via GitHub API and project README 2026-12-13].
+
+**Best use cases.** Breadth-first sourcing inside an agent: one tool reaches many galleries, so an agent can compare several candidate implementations of a component (a card, a marquee, an accessible switch) and adapt the closest one to the project's tokens; also useful for vanilla HTML/CSS and GLSL/3D source, not only React/Tailwind.
+
+**Limitations.** Small, young project (13★, created 2026-09, MIT; verified via GitHub API 2026-12-13) — maintenance risk is real, and the [../github-resources/catalogue.md](../github-resources/catalogue.md) curation rules therefore list it as a lead, not a dependency; source quality is uneven because the sources are third-party galleries; licence terms must be checked per pulled component (the same rights discipline as [Image rights](../imagery/image-rights.md), applied to code).
+
+**Cost and licensing.** Free and open source (MIT); runs locally against public sources, no account or API key [verified via GitHub API and project README 2026-12-13].
+
+**Relevant workflows.** Task → search across the sources with the server's tools → pull candidate code → token and branding alignment ([Design tokens](../design-systems/design-tokens.md)) → review and accessibility pass (section 10) → integrate. For design inspiration in the "why it works" sense — rather than code to adapt — use [Inspiration directories](../inspiration/directories.md) instead.
+
+**Alternatives.** 21st MCP (section 9.6) for one curated catalogue with AI generation; registry CLIs such as `shadcn` add for single-registry installs; manual gallery browsing via [Component systems](../design-systems/component-systems.md).
+
 ## 10. Accessibility
 
 ### 10.1 WAVE
@@ -382,6 +410,7 @@ Capability statements follow the same discipline: entries whose facts come from 
 | AI imagery | Vendor free tiers for exploration | Paid tiers for production volume | Using output without checking rights terms |
 | Component documentation | Storybook | Zeroheight-class SaaS [verify pricing] | Static slide decks as docs |
 | Accessibility audit | WAVE + Lighthouse + axe-core in CI | Deque DevTools Pro, expert audit | Automated checks alone |
+| Agent component sourcing (MCP) | inspoMCP (local, multi-gallery code search) / 21st MCP free tier | 21st MCP paid tiers [verify pricing] | Shipping generated or gallery code unreviewed |
 
 The default column works at zero cost and is genuinely production-capable; the upgrade path is justified when collaboration scale, print colour fidelity, or support contracts are real requirements — not hypothetical ones.
 
@@ -430,6 +459,15 @@ Search-verified this session:
 
 - Canva, "Plans and pricing" page (fetch blocked; snippet only) — free premium access for K-12 and not-for-profits. https://www.canva.com/en/pricing [search-verified]
 - Third-party Canva pricing report, July 2026 (snippet) — treat as unverified. [search-verified]
+
+Verified via GitHub API (2026-12-13):
+
+- 21st Labs, `magic-mcp` repository metadata — 7,000★, ISC, last push 2026-12-09; description confirms Magic MCP is superseded by the unified 21st MCP with the package kept working for old configs. https://github.com/21st-dev/magic-mcp [accessed via GitHub API 2026-12-13]
+- notsointresting, `frontend-inspo-mcp` repository metadata and README — 13★, MIT, last push 2026-12-11, created 2026-09-02; npm distribution `frontend-inspo-mcp` (npx entry, no account), 89-source index (shadcn/ui, Magic UI, Aceternity, three.js, drei, pmndrs and more). https://github.com/notsointresting/frontend-inspo-mcp [accessed via GitHub API 2026-12-13]
+
+Search-verified 2026-12-13:
+
+- 21st.dev, "21st MCP" setup page — MCP client setup (Cursor, Claude Code, Windsurf), catalogue search of 10,000+ components, web/MCP/CLI delivery. https://21st.dev/mcp [search-verified]
 
 Cited in the repository (pages not fetched this session):
 
